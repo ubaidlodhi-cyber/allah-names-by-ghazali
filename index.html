@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asma ul Husna — 99 Names (Bilingual)</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#b5935a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Asma ul Husna">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f5f0;
+    --bg2: #ffffff;
+    --text: #1a1a1a;
+    --muted: #7a7670;
+    --accent: #b5935a;
+    --accent2: #2d5a3d;
+    --border: #e5e0d8;
+    --card: #ffffff;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    --tag-mercy: #e8f4ea; --tag-mercy-text: #2d5a3d;
+    --tag-power: #fdf0e8; --tag-power-text: #8b4513;
+    --tag-knowledge: #e8eef8; --tag-knowledge-text: #1a3a6b;
+    --tag-greatness: #f5f0fb; --tag-greatness-text: #5a2d82;
+    --tag-provision: #fef9e8; --tag-provision-text: #7a5c00;
+    --tag-creation: #e8f8f5; --tag-creation-text: #1a5a4a;
+    --tag-justice: #fde8e8; --tag-justice-text: #7a1a1a;
+    --tag-guidance: #f0f8e8; --tag-guidance-text: #3a5a1a;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 32px 20px;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-inner { max-width: 1100px; margin: 0 auto; }
+  .header-top { display: flex; align-items: baseline; gap: 16px; margin-bottom: 16px; }
+  .site-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 300;
+    letter-spacing: 0.02em; color: var(--text);
+  }
+  .site-title span { color: var(--accent); font-style: italic; }
+  .arabic-header {
+    font-family: 'Amiri', serif;
+    font-size: 22px; color: var(--muted);
+    margin-left: auto;
+  }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .search-wrap { position: relative; flex: 1; min-width: 220px; max-width: 380px; }
+  .search-wrap input {
+    width: 100%; padding: 9px 14px 9px 38px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px; background: var(--bg);
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    color: var(--text); outline: none; transition: border 0.2s;
+  }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-icon {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    color: var(--muted); font-size: 14px; pointer-events: none;
+  }
+  .filter-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 7px 13px; border-radius: 20px; border: 1.5px solid var(--border);
+    background: transparent; font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 500; cursor: pointer;
+    color: var(--muted); transition: all 0.2s; white-space: nowrap;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .results-count { font-size: 12px; color: var(--muted); margin-left: auto; white-space: nowrap; }
+  #installBtn {
+    display: none; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 20px;
+    border: 1.5px solid var(--accent); background: transparent;
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    color: var(--accent); cursor: pointer; transition: all 0.2s; white-space: nowrap;
+  }
+  #installBtn:hover { background: var(--accent); color: #fff; }
+
+
+  /* MAIN */
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
+
+  /* GRID */
+  .names-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  /* CARD */
+  .name-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 16px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .name-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  .name-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); border-color: #d5cfc5; }
+  .name-card:hover::before { transform: scaleX(1); }
+  .card-number { font-size: 11px; color: var(--muted); font-weight: 500; margin-bottom: 8px; }
+  .card-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 28px; color: var(--text);
+    text-align: center; margin-bottom: 6px;
+    line-height: 1.3; direction: rtl;
+  }
+  .card-transliteration {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px; font-style: italic; color: var(--accent);
+    text-align: center; margin-bottom: 4px;
+  }
+  .card-meaning {
+    font-size: 12px; color: var(--muted); text-align: center;
+    font-weight: 400;
+  }
+  .card-urdu {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 13px; color: var(--accent2); text-align: center;
+    direction: rtl; margin-top: 3px; line-height: 1.6;
+  }
+  .card-tag {
+    display: inline-block; margin-top: 10px;
+    padding: 2px 8px; border-radius: 10px;
+    font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(20,18,14,0.55);
+    backdrop-filter: blur(4px); z-index: 200;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.25s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--bg2); border-radius: 18px;
+    max-width: 580px; width: 100%; max-height: 88vh; overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+    transform: translateY(18px); transition: transform 0.25s;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-header {
+    padding: 32px 32px 20px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: var(--bg2); z-index: 1;
+    border-radius: 18px 18px 0 0;
+  }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    background: var(--bg); border: 1px solid var(--border);
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 16px; color: var(--muted);
+    transition: all 0.2s;
+  }
+  .modal-close:hover { background: var(--text); color: #fff; }
+  .modal-num { font-size: 11px; color: var(--muted); font-weight: 500; margin-bottom: 6px; }
+  .modal-arabic {
+    font-family: 'Amiri', serif; font-size: 52px;
+    color: var(--text); text-align: center;
+    direction: rtl; line-height: 1.2; margin-bottom: 8px;
+  }
+  .modal-trans {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-style: italic; color: var(--accent);
+    text-align: center; margin-bottom: 4px;
+  }
+  .modal-meaning {
+    font-size: 14px; color: var(--muted); text-align: center;
+  }
+  .modal-urdu {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 18px; color: var(--accent2); text-align: center;
+    direction: rtl; margin-top: 4px; line-height: 1.8;
+  }
+  .modal-body { padding: 24px 32px 32px; }
+  .modal-section { margin-bottom: 22px; }
+  .modal-section-title {
+    font-size: 10px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px;
+  }
+  .modal-section p {
+    font-size: 14px; line-height: 1.75; color: #3a3530;
+  }
+  .modal-section .insight {
+    background: var(--bg); border-left: 3px solid var(--accent);
+    padding: 12px 16px; border-radius: 0 8px 8px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px; font-style: italic; color: #4a4030;
+    margin-top: 10px;
+  }
+  .modal-quran {
+    background: var(--bg); border-radius: 10px;
+    padding: 14px 16px; font-size: 13px; color: var(--muted);
+  }
+  .modal-quran .arabic-verse {
+    font-family: 'Amiri', serif; font-size: 18px;
+    direction: rtl; color: var(--text); display: block;
+    margin-bottom: 6px; line-height: 1.8;
+  }
+
+  /* NO RESULTS */
+  .no-results {
+    text-align: center; padding: 60px 20px; color: var(--muted);
+    grid-column: 1/-1;
+  }
+  .no-results .big { font-family: 'Amiri', serif; font-size: 48px; display: block; margin-bottom: 12px; }
+
+  .modal-urdu-section {
+    background: #f7f5ef; border-right: 3px solid var(--accent);
+    padding: 10px 14px; border-radius: 8px 0 0 8px; margin-top: 8px;
+    direction: rtl;
+  }
+  .modal-urdu-section p {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 14px; line-height: 2; color: #3a3530; direction: rtl;
+  }
+  .modal-urdu-insight {
+    background: #f0ede5; border-right: 3px solid var(--accent2);
+    padding: 10px 14px; border-radius: 8px 0 0 8px; margin-top: 6px;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 13px; line-height: 2; color: #3a3530; direction: rtl;
+  }
+  .bilingual-divider {
+    border: none; border-top: 1px dashed var(--border); margin: 10px 0;
+  }
+
+  /* GHAZALI DETAIL */
+  .ghazali-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 14px; padding: 8px 18px;
+    background: linear-gradient(135deg, #2d5016 0%, #4a7c28 100%);
+    color: #fff; border: none; border-radius: 20px;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 14px; cursor: pointer;
+    transition: all 0.2s; box-shadow: 0 2px 8px rgba(74,124,40,0.3);
+  }
+  .ghazali-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(74,124,40,0.4); }
+  .ghazali-btn svg { width:14px; height:14px; transition: transform 0.3s; }
+  .ghazali-btn.open svg { transform: rotate(180deg); }
+  .ghazali-section {
+    display: none; margin-top: 14px;
+    background: linear-gradient(135deg, #f0f7e8 0%, #e8f5d4 100%);
+    border-right: 4px solid #4a7c28; border-radius: 10px 0 0 10px;
+    padding: 16px 18px; direction: rtl;
+  }
+  .ghazali-section.open { display: block; animation: fadeIn 0.3s ease; }
+  .ghazali-section-en {
+    display: none; margin-top: 14px;
+    background: linear-gradient(135deg, #e8eef8 0%, #dde8f5 100%);
+    border-left: 4px solid #1a3a6b; border-radius: 0 10px 10px 0;
+    padding: 16px 18px; direction: ltr; text-align: left;
+  }
+  .ghazali-section-en.open { display: block; animation: fadeIn 0.3s ease; }
+  .ghazali-btn-en {
+    background: linear-gradient(135deg, #1a3a6b 0%, #2d5a9b 100%) !important;
+    box-shadow: 0 2px 8px rgba(26,58,107,0.3) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 13px !important;
+  }
+  .ghazali-btn-en:hover { box-shadow: 0 4px 14px rgba(26,58,107,0.4) !important; }
+  .ghazali-btn-ur {
+    font-family: 'Noto Nastaliq Urdu', serif !important;
+  }
+  .ghazali-label {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 11px; font-weight: 700; color: #4a7c28;
+    letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px;
+    display: block;
+  }
+  .ghazali-text {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 15px; line-height: 2.2; color: #2a3d1a;
+    direction: rtl;
+  }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+  @media (max-width: 600px) {
+    header { padding: 16px; }
+    .arabic-header { display: none; }
+    .names-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .modal-arabic { font-size: 38px; }
+    .modal-header, .modal-body { padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="site-title">Asma ul <span>Husna</span> <span style="font-size:14px;color:var(--muted);font-style:normal">· Bilingual</span></div>
+      <div class="arabic-header">أسماء الله الحسنى</div>
+    </div>
+    <div class="controls">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" placeholder="Search by name or meaning…" oninput="filterNames()">
+      </div>
+      <div class="filter-btns" id="filterBtns">
+        <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+        <button class="filter-btn" onclick="setFilter('Mercy', this)">Mercy</button>
+        <button class="filter-btn" onclick="setFilter('Power', this)">Power</button>
+        <button class="filter-btn" onclick="setFilter('Knowledge', this)">Knowledge</button>
+        <button class="filter-btn" onclick="setFilter('Greatness', this)">Greatness</button>
+        <button class="filter-btn" onclick="setFilter('Provision', this)">Provision</button>
+        <button class="filter-btn" onclick="setFilter('Creation', this)">Creation</button>
+        <button class="filter-btn" onclick="setFilter('Justice', this)">Justice</button>
+        <button class="filter-btn" onclick="setFilter('Guidance', this)">Guidance</button>
+      </div>
+      <div class="results-count" id="resultsCount">99 names + Allah</div>
+      <button id="installBtn" onclick="triggerInstall()">⬇ Install App</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="names-grid" id="namesGrid"></div>
+</main>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      <div class="modal-num" id="mNum"></div>
+      <div class="modal-arabic" id="mArabic"></div>
+      <div class="modal-trans" id="mTrans"></div>
+      <div class="modal-meaning" id="mMeaning"></div>
+      <div class="modal-urdu" id="mUrdu"></div>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+  </div>
+</div>
+
+<script src="db.js"></script>
+<script>
+// App logic
+// Contains all name data: Arabic, transliteration, English, Urdu,
+// root etymology (EN+UR), deep meaning (EN+UR), insight (EN+UR),
+// Quranic reference, dua (EN+UR), and category.
+
+// DB loaded from db.js
+
+const CAT_COLORS = {
+  Mercy:    { bg: 'var(--tag-mercy)',    text: 'var(--tag-mercy-text)' },
+  Power:    { bg: 'var(--tag-power)',    text: 'var(--tag-power-text)' },
+  Knowledge:{ bg: 'var(--tag-knowledge)',text: 'var(--tag-knowledge-text)' },
+  Greatness:{ bg: 'var(--tag-greatness)',text: 'var(--tag-greatness-text)' },
+  Provision:{ bg: 'var(--tag-provision)',text: 'var(--tag-provision-text)' },
+  Creation: { bg: 'var(--tag-creation)', text: 'var(--tag-creation-text)' },
+  Justice:  { bg: 'var(--tag-justice)',  text: 'var(--tag-justice-text)' },
+  Guidance: { bg: 'var(--tag-guidance)', text: 'var(--tag-guidance-text)' },
+};
+
+let activeFilter = 'all';
+
+const CAT_LABELS = {
+  en: { all:'All', Mercy:'Mercy', Power:'Power', Knowledge:'Knowledge', Greatness:'Greatness', Provision:'Provision', Creation:'Creation', Justice:'Justice', Guidance:'Guidance' }
+};
+
+
+
+
+
+let activeLang = 'en';
+
+function renderGrid(data) {
+  const grid = document.getElementById('namesGrid');
+  // Allah (n:0) is shown as the Greatest Name, not counted among the 99
+  const count = data.filter(d => d.n !== 0).length;
+  const hasAllah = data.some(d => d.n === 0);
+  document.getElementById('resultsCount').textContent =
+    count === 0 && hasAllah ? 'Allah'
+      : `${count} name${count !== 1 ? 's' : ''}${hasAllah ? ' + Allah' : ''}`;
+  if (!data.length) {
+    grid.innerHTML = '<div class="no-results"><span class="big">الله</span><p>No names match your search.</p></div>';
+    return;
+  }
+  grid.innerHTML = data.map(d => {
+    const c = CAT_COLORS[d.cat] || { bg:'#f5f5f5', text:'#555' };
+    const catLabel = CAT_LABELS[activeLang][d.cat] || d.cat;
+    const meaning = activeLang === 'ur' ? d.ur : d.en;
+    const meaningClass = activeLang === 'ur' ? 'card-meaning' : 'card-meaning';
+    const meaningStyle = activeLang === 'ur' ? 'style="font-family:\'Noto Nastaliq Urdu\',serif;direction:rtl;font-size:13px;color:var(--accent2)"' : '';
+    return `<div class="name-card" onclick="openModal(${d.n})">
+      <div class="card-number">${d.n === 0 ? 'Ism al-Dhat' : String(d.n).padStart(2,'0')}</div>
+      <div class="card-arabic">${d.ar}</div>
+      <div class="card-transliteration">${d.tr}</div>
+      <div class="${meaningClass}" ${meaningStyle}>${meaning}</div>
+      <span class="card-tag" style="background:${c.bg};color:${c.text}">${catLabel}</span>
+    </div>`;
+  }).join('');
+}
+
+function filterNames() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  let data = DB;
+  if (activeFilter !== 'all') data = data.filter(d => d.cat === activeFilter);
+  if (q) data = data.filter(d =>
+    d.tr.toLowerCase().includes(q) ||
+    d.en.toLowerCase().includes(q) ||
+    d.ur.includes(q) ||
+    d.ar.includes(q) ||
+    d.cat.toLowerCase().includes(q)
+  );
+  renderGrid(data);
+}
+
+function setFilter(cat, btn) {
+  activeFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterNames();
+}
+
+function openModal(num) {
+  const d = DB.find(x => x.n === num);
+  if (!d) return;
+  const isUr = false;
+  const catLabel = CAT_LABELS['en'][d.cat] || d.cat;
+  document.getElementById('mNum').textContent = d.n === 0
+    ? `The Greatest Name · ${catLabel}`
+    : `Name ${String(d.n).padStart(2,'0')} of 99 · ${catLabel}`;
+  document.getElementById('mArabic').textContent = d.ar;
+  document.getElementById('mTrans').textContent = d.tr;
+  document.getElementById('mMeaning').textContent = d.en;
+  document.getElementById('mUrdu').textContent = d.ur;
+
+  const labels = { root:'Root & Etymology', deep:'Deep Meaning', quran:'Quranic Reference', dua:'Living By This Name' };
+
+  document.getElementById('mBody').innerHTML = `
+    <div class="modal-section">
+      <div class="modal-section-title">Root & Etymology</div>
+      <p>${d.root}</p>
+      ${d.root_ur ? `<hr style="border:none;border-top:1px dashed #e5e0d8;margin:8px 0"><div style="background:#f7f5ef;border-right:3px solid var(--accent);padding:8px 14px;border-radius:8px 0 0 8px;direction:rtl"><p style="font-family:\'Noto Nastaliq Urdu\',serif;font-size:13px;line-height:2;color:#3a3530;direction:rtl">${d.root_ur}</p></div>` : ''}
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Deep Meaning</div>
+      <p>${d.deep}</p>
+      ${d.insight ? `<div class="insight">${d.insight}</div>` : ''}
+      ${d.deep_ur ? `<hr style="border:none;border-top:1px dashed #e5e0d8;margin:10px 0"><div style="background:#f7f5ef;border-right:3px solid var(--accent);padding:10px 14px;border-radius:8px 0 0 8px;direction:rtl"><p style="font-family:\'Noto Nastaliq Urdu\',serif;font-size:14px;line-height:2;color:#3a3530;direction:rtl">${d.deep_ur}</p></div>` : ''}
+      ${d.insight_ur ? `<div style="background:#f0ede5;border-right:3px solid var(--accent2);padding:10px 14px;border-radius:8px 0 0 8px;margin-top:6px;font-family:\'Noto Nastaliq Urdu\',serif;font-size:13px;line-height:2;color:#3a3530;direction:rtl">${d.insight_ur}</div>` : ''}
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Quranic Reference</div>
+      <div class="modal-quran">
+        <span class="arabic-verse">${d.quran}</span>
+        <span>${d.qref}</span>
+      </div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Living By This Name</div>
+      <p>${d.dua}</p>
+      ${d.dua_ur ? `<hr style="border:none;border-top:1px dashed #e5e0d8;margin:10px 0"><div style="background:#f7f5ef;border-right:3px solid var(--accent);padding:10px 14px;border-radius:8px 0 0 8px;direction:rtl"><p style="font-family:\'Noto Nastaliq Urdu\',serif;font-size:14px;line-height:2;color:#3a3530;direction:rtl">${d.dua_ur}</p></div>` : ''}
+    </div>
+    ${(d.ghazali_en || d.ghazali_ur) ? `
+    <div class="modal-section" style="text-align:center">
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        ${d.ghazali_en ? `<button class="ghazali-btn ghazali-btn-en" id="ghazaliBtnEn" onclick="toggleGhazali('en')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 5v5l4 2"/><polyline points="6 9 12 15 18 9"/></svg>
+          Imam Ghazali — English
+        </button>` : ''}
+        ${d.ghazali_ur ? `<button class="ghazali-btn ghazali-btn-ur" id="ghazaliBtnUr" onclick="toggleGhazali('ur')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 5v5l4 2"/><polyline points="6 9 12 15 18 9"/></svg>
+          امام غزالی — اردو
+        </button>` : ''}
+      </div>
+      ${d.ghazali_en ? `<div class="ghazali-section ghazali-section-en" id="ghazaliSectionEn">
+        <span class="ghazali-label" style="color:#1a3a6b">Imam al-Ghazali (rahimahullah)</span>
+        <p class="ghazali-text" style="direction:ltr;text-align:left;font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.75;color:#2a3d1a">${d.ghazali_en.replace(/\n/g, '<br><br>')}</p>
+        ${d.counsel_en ? `<div style="margin-top:12px;padding-top:12px;border-top:1px dashed #c5d8a8">
+          <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#4a7c28;display:block;margin-bottom:6px;text-align:left">Spiritual Counsel — Your Share of This Name</span>
+          <p style="font-family:'DM Sans',sans-serif;font-size:13px;line-height:1.75;color:#3a4a2a;direction:ltr;text-align:left">${d.counsel_en}</p>
+        </div>` : ''}
+      </div>` : ''}
+      ${d.ghazali_ur ? `<div class="ghazali-section ghazali-section-ur" id="ghazaliSectionUr">
+        <span class="ghazali-label">امام غزالی رحمۃ اللہ علیہ</span>
+        <p class="ghazali-text">${d.ghazali_ur.replace(/\n/g, '<br><br>')}</p>
+      </div>` : ''}
+    </div>` : ''}
+  `
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+renderGrid(DB);
+
+function toggleGhazali(lang) {
+  const btn = document.getElementById(lang === 'en' ? 'ghazaliBtnEn' : 'ghazaliBtnUr');
+  const sec = document.getElementById(lang === 'en' ? 'ghazaliSectionEn' : 'ghazaliSectionUr');
+  if (!btn || !sec) return;
+  btn.classList.toggle('open');
+  sec.classList.toggle('open');
+}
+// Register Service Worker for PWA
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .then(reg => {
+        console.log('SW registered, scope:', reg.scope);
+        // Check for updates on every load
+        reg.update();
+      })
+      .catch(err => console.error('SW registration failed:', err));
+  });
+}
+
+// Install prompt — capture and show a custom "Add to Home Screen" button
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const btn = document.getElementById('installBtn');
+  if (btn) btn.style.display = 'inline-flex';
+});
+window.addEventListener('appinstalled', () => {
+  deferredPrompt = null;
+  const btn = document.getElementById('installBtn');
+  if (btn) btn.style.display = 'none';
+});
+function triggerInstall() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+}
+</script>
+</body>
+</html>
